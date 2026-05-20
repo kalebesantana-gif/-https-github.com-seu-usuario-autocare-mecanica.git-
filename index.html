@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AutoCare — Mecânica de Precisão</title>
+  <meta name="description" content="AutoCare Mecânica: serviços automotivos com qualidade, agilidade e transparência. Agende seu atendimento online." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --red: #E8210A;
+      --red-dark: #B51A07;
+      --black: #0A0A0A;
+      --gray-900: #111111;
+      --gray-800: #1C1C1C;
+      --gray-700: #2A2A2A;
+      --gray-500: #666666;
+      --gray-300: #AAAAAA;
+      --gray-100: #F0F0F0;
+      --white: #FAFAFA;
+      --font-display: 'Bebas Neue', sans-serif;
+      --font-body: 'DM Sans', sans-serif;
+      --font-mono: 'DM Mono', monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--black);
+      color: var(--white);
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* Custom cursor */
+    .cursor {
+      width: 12px; height: 12px;
+      background: var(--red);
+      border-radius: 50%;
+      position: fixed; top: 0; left: 0;
+      pointer-events: none;
+      z-index: 9999;
+      transition: transform 0.15s ease, width 0.2s, height 0.2s;
+      transform: translate(-50%, -50%);
+    }
+    .cursor-ring {
+      width: 36px; height: 36px;
+      border: 1.5px solid rgba(232,33,10,0.5);
+      border-radius: 50%;
+      position: fixed; top: 0; left: 0;
+      pointer-events: none;
+      z-index: 9998;
+      transition: transform 0.35s cubic-bezier(.23,1,.32,1), width 0.3s, height 0.3s, border-color 0.3s;
+      transform: translate(-50%, -50%);
+    }
+    a:hover ~ .cursor, button:hover ~ .cursor { transform: translate(-50%,-50%) scale(2); }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 20px 60px;
+      background: rgba(10,10,10,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      transition: padding 0.3s;
+    }
+    .nav-logo {
+      font-family: var(--font-display);
+      font-size: 28px;
+      letter-spacing: 2px;
+      color: var(--white);
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--red); }
+    .nav-links { display: flex; gap: 36px; list-style: none; }
+    .nav-links a {
+      font-size: 13px; font-weight: 500;
+      letter-spacing: 1.5px; text-transform: uppercase;
+      color: var(--gray-300); text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--white); }
+    .nav-cta {
+      background: var(--red); color: var(--white);
+      padding: 10px 24px; border: none;
+      font-family: var(--font-body); font-size: 13px;
+      font-weight: 600; letter-spacing: 1px; text-transform: uppercase;
+      cursor: pointer; text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .nav-cta:hover { background: var(--red-dark); transform: translateY(-1px); }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; }
+    .hamburger span { display: block; width: 24px; height: 2px; background: var(--white); transition: all 0.3s; }
+
+    /* ── HERO ── */
+    #home {
+      min-height: 100vh;
+      display: grid; grid-template-columns: 1fr 1fr; align-items: center;
+      padding: 120px 60px 60px;
+      position: relative; overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0; z-index: 0;
+      background:
+        radial-gradient(ellipse 60% 70% at 70% 50%, rgba(232,33,10,0.12) 0%, transparent 70%),
+        repeating-linear-gradient(0deg, transparent, transparent 60px, rgba(255,255,255,0.015) 60px, rgba(255,255,255,0.015) 61px),
+        repeating-linear-gradient(90deg, transparent, transparent 60px, rgba(255,255,255,0.015) 60px, rgba(255,255,255,0.015) 61px);
+    }
+    .hero-content { position: relative; z-index: 1; }
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: var(--font-mono); font-size: 11px;
+      letter-spacing: 2px; text-transform: uppercase;
+      color: var(--red); margin-bottom: 24px;
+    }
+    .hero-tag::before {
+      content: ''; display: block;
+      width: 24px; height: 1px; background: var(--red);
+    }
+    h1 {
+      font-family: var(--font-display);
+      font-size: clamp(72px, 9vw, 130px);
+      line-height: 0.92;
+      letter-spacing: 2px;
+      margin-bottom: 28px;
+    }
+    h1 .accent { color: var(--red); display: block; }
+    .hero-desc {
+      font-size: 16px; font-weight: 300; line-height: 1.7;
+      color: var(--gray-300); max-width: 440px;
+      margin-bottom: 44px;
+    }
+    .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--red); color: var(--white);
+      padding: 16px 36px; border: none;
+      font-family: var(--font-body); font-size: 14px;
+      font-weight: 600; letter-spacing: 1px; text-transform: uppercase;
+      cursor: pointer; text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+      display: inline-block;
+    }
+    .btn-primary:hover { background: var(--red-dark); transform: translateY(-2px); }
+    .btn-outline {
+      background: transparent; color: var(--white);
+      padding: 15px 36px; border: 1px solid rgba(255,255,255,0.25);
+      font-family: var(--font-body); font-size: 14px;
+      font-weight: 500; letter-spacing: 1px; text-transform: uppercase;
+      cursor: pointer; text-decoration: none;
+      transition: border-color 0.2s, background 0.2s;
+      display: inline-block;
+    }
+    .btn-outline:hover { border-color: var(--white); background: rgba(255,255,255,0.05); }
+
+    .hero-visual { position: relative; z-index: 1; display: flex; justify-content: center; align-items: center; }
+    .hero-car-wrap {
+      position: relative; width: 100%; max-width: 520px;
+    }
+    .hero-car-svg { width: 100%; filter: drop-shadow(0 30px 60px rgba(232,33,10,0.25)); animation: floatCar 5s ease-in-out infinite; }
+    @keyframes floatCar { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-14px)} }
+
+    .hero-stats {
+      position: absolute; bottom: 40px; left: 60px; right: 60px;
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 1px; background: rgba(255,255,255,0.08);
+      border-top: 1px solid rgba(255,255,255,0.08); z-index: 1;
+    }
+    .stat {
+      background: var(--black); padding: 28px 32px;
+      border-right: 1px solid rgba(255,255,255,0.06);
+    }
+    .stat:last-child { border-right: none; }
+    .stat-num {
+      font-family: var(--font-display); font-size: 48px;
+      color: var(--red); line-height: 1;
+    }
+    .stat-label {
+      font-size: 12px; font-weight: 400;
+      letter-spacing: 1px; text-transform: uppercase;
+      color: var(--gray-500); margin-top: 6px;
+    }
+
+    /* ── SECTION BASE ── */
+    section { padding: 100px 60px; }
+    .section-tag {
+      font-family: var(--font-mono); font-size: 11px;
+      letter-spacing: 2px; text-transform: uppercase;
+      color: var(--red); margin-bottom: 16px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .section-tag::before { content:''; width:20px; height:1px; background:var(--red); }
+    h2 {
+      font-family: var(--font-display);
+      font-size: clamp(44px, 5vw, 72px);
+      letter-spacing: 2px; line-height: 1;
+      margin-bottom: 20px;
+    }
+    .section-sub {
+      font-size: 16px; color: var(--gray-300);
+      font-weight: 300; line-height: 1.7;
+      max-width: 520px; margin-bottom: 64px;
+    }
+
+    /* ── SERVIÇOS ── */
+    #servicos { background: var(--gray-900); }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 2px;
+    }
+    .service-card {
+      background: var(--gray-800);
+      padding: 44px 36px;
+      position: relative; overflow: hidden;
+      transition: background 0.3s;
+      cursor: default;
+    }
+    .service-card::after {
+      content: ''; position: absolute; left: 0; bottom: 0;
+      width: 0; height: 2px; background: var(--red);
+      transition: width 0.4s cubic-bezier(.23,1,.32,1);
+    }
+    .service-card:hover::after { width: 100%; }
+    .service-card:hover { background: #202020; }
+    .service-icon {
+      width: 52px; height: 52px;
+      background: rgba(232,33,10,0.12);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 28px;
+      font-size: 24px;
+    }
+    .service-card h3 {
+      font-family: var(--font-display);
+      font-size: 28px; letter-spacing: 1px;
+      margin-bottom: 12px;
+    }
+    .service-card p {
+      font-size: 14px; color: var(--gray-300);
+      line-height: 1.7; font-weight: 300;
+    }
+    .service-price {
+      margin-top: 24px;
+      font-family: var(--font-mono); font-size: 13px;
+      color: var(--red);
+    }
+
+    /* ── SOBRE ── */
+    #sobre {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+    }
+    .sobre-visual { position: relative; }
+    .sobre-img-wrap {
+      width: 100%; aspect-ratio: 4/5;
+      background: var(--gray-800);
+      position: relative; overflow: hidden;
+    }
+    .sobre-img-wrap::before {
+      content: ''; position: absolute;
+      inset: 0; background:
+        linear-gradient(135deg, rgba(232,33,10,0.15) 0%, transparent 60%);
+      z-index: 1;
+    }
+    .sobre-mechanic-svg { width: 100%; height: 100%; object-fit: cover; }
+    .sobre-badge {
+      position: absolute; bottom: -20px; right: -20px;
+      background: var(--red); padding: 28px;
+      text-align: center;
+    }
+    .sobre-badge .num {
+      font-family: var(--font-display); font-size: 56px;
+      line-height: 1; display: block;
+    }
+    .sobre-badge .label {
+      font-size: 11px; letter-spacing: 1.5px;
+      text-transform: uppercase; opacity: 0.85;
+    }
+    .sobre-content h2 { margin-bottom: 24px; }
+    .sobre-content p {
+      font-size: 15px; color: var(--gray-300); line-height: 1.8;
+      font-weight: 300; margin-bottom: 20px;
+    }
+    .sobre-features { list-style: none; margin: 32px 0 40px; display: flex; flex-direction: column; gap: 14px; }
+    .sobre-features li {
+      display: flex; align-items: center; gap: 14px;
+      font-size: 14px; font-weight: 500;
+    }
+    .sobre-features li::before {
+      content: ''; display: block;
+      width: 8px; height: 8px;
+      background: var(--red); flex-shrink: 0;
+    }
+
+    /* ── DEPOIMENTOS ── */
+    #depoimentos { background: var(--gray-900); }
+    .reviews-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 2px;
+    }
+    .review-card {
+      background: var(--gray-800); padding: 40px 36px;
+      position: relative;
+    }
+    .stars { color: var(--red); font-size: 16px; margin-bottom: 20px; letter-spacing: 2px; }
+    .review-text {
+      font-size: 15px; line-height: 1.75;
+      color: var(--gray-100); font-weight: 300;
+      font-style: italic; margin-bottom: 28px;
+    }
+    .review-author { display: flex; align-items: center; gap: 14px; }
+    .review-avatar {
+      width: 44px; height: 44px; border-radius: 50%;
+      background: var(--gray-700);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-display); font-size: 20px; color: var(--red);
+    }
+    .review-name { font-weight: 600; font-size: 14px; }
+    .review-meta { font-size: 12px; color: var(--gray-500); margin-top: 2px; }
+
+    /* ── AGENDAMENTO ── */
+    #agendar { background: var(--black); }
+    .agendar-wrap {
+      display: grid; grid-template-columns: 1fr 1.4fr; gap: 80px; align-items: start;
+    }
+    .agendar-info h2 { margin-bottom: 20px; }
+    .agendar-info p { font-size: 15px; color: var(--gray-300); line-height: 1.8; font-weight: 300; margin-bottom: 40px; }
+    .contact-items { display: flex; flex-direction: column; gap: 20px; }
+    .contact-item { display: flex; align-items: center; gap: 16px; }
+    .contact-icon {
+      width: 44px; height: 44px; background: var(--gray-800);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; font-size: 18px;
+    }
+    .contact-label { font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: var(--gray-500); }
+    .contact-val { font-size: 15px; font-weight: 500; margin-top: 2px; }
+
+    /* FORM */
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-group { display: flex; flex-direction: column; gap: 8px; }
+    .form-group.full { grid-column: 1 / -1; }
+    label { font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gray-500); font-weight: 500; }
+    input, select, textarea {
+      background: var(--gray-800); border: 1px solid rgba(255,255,255,0.08);
+      color: var(--white); padding: 14px 16px;
+      font-family: var(--font-body); font-size: 14px;
+      outline: none; transition: border-color 0.2s;
+      width: 100%; appearance: none;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--red); }
+    textarea { resize: vertical; min-height: 100px; }
+    select { cursor: pointer; }
+    .form-submit {
+      background: var(--red); color: var(--white);
+      padding: 18px 40px; border: none;
+      font-family: var(--font-body); font-size: 14px;
+      font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase;
+      cursor: pointer; margin-top: 8px; width: 100%;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .form-submit:hover { background: var(--red-dark); transform: translateY(-2px); }
+    .form-success {
+      display: none; text-align: center; padding: 40px;
+      background: var(--gray-800);
+    }
+    .form-success h3 { font-family: var(--font-display); font-size: 36px; color: var(--red); margin-bottom: 12px; }
+    .form-success p { color: var(--gray-300); font-size: 15px; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--gray-900);
+      padding: 60px; border-top: 1px solid rgba(255,255,255,0.06);
+    }
+    .footer-grid {
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 60px;
+      margin-bottom: 48px;
+    }
+    .footer-brand .nav-logo { display: block; margin-bottom: 16px; }
+    .footer-brand p { font-size: 14px; color: var(--gray-500); line-height: 1.7; font-weight: 300; max-width: 260px; }
+    .footer-col h4 {
+      font-family: var(--font-mono); font-size: 11px;
+      letter-spacing: 2px; text-transform: uppercase;
+      color: var(--gray-500); margin-bottom: 20px;
+    }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-col ul a { font-size: 14px; color: var(--gray-300); text-decoration: none; transition: color 0.2s; }
+    .footer-col ul a:hover { color: var(--white); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.06);
+      padding-top: 28px; display: flex;
+      justify-content: space-between; align-items: center;
+    }
+    .footer-bottom p { font-size: 13px; color: var(--gray-500); }
+    .footer-bottom span { color: var(--red); }
+
+    /* ── TOAST ── */
+    .toast {
+      position: fixed; bottom: 32px; right: 32px; z-index: 999;
+      background: var(--gray-800); border-left: 3px solid var(--red);
+      padding: 16px 24px; font-size: 14px; color: var(--white);
+      opacity: 0; transform: translateY(20px);
+      transition: all 0.35s cubic-bezier(.23,1,.32,1);
+      pointer-events: none;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    /* ── ANIMATIONS ── */
+    .fade-in {
+      opacity: 0; transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .fade-in.visible { opacity: 1; transform: none; }
+
+    /* ── MOBILE NAV ── */
+    .mobile-nav {
+      display: none; position: fixed; inset: 0; z-index: 90;
+      background: var(--black); flex-direction: column;
+      align-items: center; justify-content: center; gap: 32px;
+    }
+    .mobile-nav.open { display: flex; }
+    .mobile-nav a {
+      font-family: var(--font-display); font-size: 48px;
+      letter-spacing: 3px; color: var(--white);
+      text-decoration: none; transition: color 0.2s;
+    }
+    .mobile-nav a:hover { color: var(--red); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1024px) {
+      nav { padding: 18px 32px; }
+      section { padding: 80px 32px; }
+      #home { padding: 100px 32px 200px; grid-template-columns: 1fr; }
+      .hero-visual { display: none; }
+      .hero-stats { left: 32px; right: 32px; grid-template-columns: repeat(3,1fr); bottom: 32px; }
+      #sobre { grid-template-columns: 1fr; }
+      .sobre-visual { display: none; }
+      .agendar-wrap { grid-template-columns: 1fr; gap: 40px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
+    }
+    @media (max-width: 768px) {
+      .nav-links, .nav-cta { display: none; }
+      .hamburger { display: flex; }
+      h1 { font-size: 64px; }
+      .hero-stats { grid-template-columns: 1fr; position: relative; bottom: auto; left: auto; right: auto; margin-top: 40px; }
+      .form-grid { grid-template-columns: 1fr; }
+      .services-grid { grid-template-columns: 1fr; }
+      .reviews-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+      .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Custom cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- Mobile nav overlay -->
+<div class="mobile-nav" id="mobileNav">
+  <a href="#home" onclick="closeMobile()">Início</a>
+  <a href="#servicos" onclick="closeMobile()">Serviços</a>
+  <a href="#sobre" onclick="closeMobile()">Sobre</a>
+  <a href="#depoimentos" onclick="closeMobile()">Depoimentos</a>
+  <a href="#agendar" onclick="closeMobile()">Agendar</a>
+</div>
+
+<!-- NAV -->
+<nav id="navbar" role="navigation" aria-label="Navegação principal">
+  <a href="#home" class="nav-logo" aria-label="AutoCare — página inicial">AUTO<span>CARE</span></a>
+  <ul class="nav-links" role="list">
+    <li><a href="#home">Início</a></li>
+    <li><a href="#servicos">Serviços</a></li>
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#depoimentos">Depoimentos</a></li>
+    <li><a href="#agendar">Contato</a></li>
+  </ul>
+  <a href="#agendar" class="nav-cta">Agendar</a>
+  <button class="hamburger" id="hamburger" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobileNav">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section id="home" aria-label="Introdução">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="hero-content">
+    <div class="hero-tag" aria-hidden="true">Mecânica de Precisão</div>
+    <h1>CUIDE<span class="accent">DO SEU</span>CARRO.</h1>
+    <p class="hero-desc">
+      Diagnóstico preciso, peças originais e profissionais certificados. Seu veículo nas mãos certas — na AutoCare.
+    </p>
+    <div class="hero-actions">
+      <a href="#agendar" class="btn-primary">Agendar Revisão</a>
+      <a href="#servicos" class="btn-outline">Ver Serviços</a>
+    </div>
+  </div>
+
+  <div class="hero-visual" aria-hidden="true">
+    <div class="hero-car-wrap">
+      <!-- Inline SVG car illustration -->
+      <svg class="hero-car-svg" viewBox="0 0 520 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Body -->
+        <path d="M60 190 L60 155 Q62 140 80 130 L160 105 Q190 85 260 82 Q330 80 360 95 L440 130 Q460 138 462 155 L462 190 Z" fill="#1C1C1C" stroke="#2A2A2A" stroke-width="1.5"/>
+        <!-- Roof -->
+        <path d="M160 130 Q180 95 210 88 L310 86 Q340 87 360 105 L400 130 Z" fill="#252525" stroke="#333" stroke-width="1"/>
+        <!-- Windshield -->
+        <path d="M175 128 Q192 98 215 92 L305 90 Q328 91 345 108 L375 128 Z" fill="rgba(100,160,230,0.15)" stroke="#444" stroke-width="1"/>
+        <!-- Side windows -->
+        <path d="M160 128 L175 128 Q185 108 205 100 L215 92 Q195 96 178 115 Z" fill="rgba(100,160,230,0.10)" stroke="#444" stroke-width="1"/>
+        <path d="M375 128 L390 128 Q400 115 400 128 Z" fill="rgba(100,160,230,0.10)"/>
+        <!-- Red accent stripe -->
+        <line x1="80" y1="168" x2="445" y2="168" stroke="#E8210A" stroke-width="3"/>
+        <!-- Wheels -->
+        <circle cx="148" cy="195" r="38" fill="#111" stroke="#333" stroke-width="2"/>
+        <circle cx="148" cy="195" r="26" fill="#1C1C1C" stroke="#444" stroke-width="1.5"/>
+        <circle cx="148" cy="195" r="10" fill="#E8210A"/>
+        <circle cx="375" cy="195" r="38" fill="#111" stroke="#333" stroke-width="2"/>
+        <circle cx="375" cy="195" r="26" fill="#1C1C1C" stroke="#444" stroke-width="1.5"/>
+        <circle cx="375" cy="195" r="10" fill="#E8210A"/>
+        <!-- Headlight -->
+        <path d="M440 140 L462 148 L462 165 L438 165 Q430 155 435 143 Z" fill="rgba(255,200,50,0.2)" stroke="#555" stroke-width="1"/>
+        <!-- Taillight -->
+        <path d="M62 148 L60 165 L82 165 Q85 155 80 143 Z" fill="rgba(232,33,10,0.3)" stroke="#555" stroke-width="1"/>
+        <!-- Grill -->
+        <path d="M448 155 L460 158 L460 170 L448 170 Z" fill="#E8210A" opacity="0.7"/>
+        <!-- Ground shadow -->
+        <ellipse cx="265" cy="232" rx="200" ry="10" fill="rgba(0,0,0,0.5)"/>
+        <!-- Shine -->
+        <path d="M200 115 Q240 100 300 102 Q280 108 220 122 Z" fill="rgba(255,255,255,0.04)"/>
+      </svg>
+    </div>
+  </div>
+
+  <div class="hero-stats" role="region" aria-label="Estatísticas">
+    <div class="stat">
+      <div class="stat-num" aria-label="Mais de 2 mil clientes">2K+</div>
+      <div class="stat-label">Clientes atendidos</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num" aria-label="18 anos de experiência">18</div>
+      <div class="stat-label">Anos de experiência</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num" aria-label="100% de satisfação garantida">100%</div>
+      <div class="stat-label">Satisfação garantida</div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVIÇOS -->
+<section id="servicos" aria-labelledby="servicos-title">
+  <div class="section-tag" aria-hidden="true">O que fazemos</div>
+  <h2 id="servicos-title">NOSSOS<br>SERVIÇOS</h2>
+  <p class="section-sub">Cobertura completa para manter seu veículo com o melhor desempenho, segurança e durabilidade.</p>
+
+  <div class="services-grid">
+    <article class="service-card fade-in">
+      <div class="service-icon" aria-hidden="true">🔧</div>
+      <h3>REVISÃO GERAL</h3>
+      <p>Inspeção completa de mais de 80 itens do veículo com relatório detalhado entregue ao cliente.</p>
+      <div class="service-price">A partir de R$ 199</div>
+    </article>
+    <article class="service-card fade-in">
+      <div class="service-icon" aria-hidden="true">🛞</div>
+      <h3>FREIOS & SUSPENSÃO</h3>
+      <p>Troca de pastilhas, discos, amortecedores e alinhamento para dirigir com total segurança.</p>
+      <div class="service-price">A partir de R$ 280</div>
+    </article>
+    <article class="service-card fade-in">
+      <div class="service-icon" aria-hidden="true">⚙️</div>
+      <h3>MOTOR & CÂMBIO</h3>
+      <p>Diagnóstico eletrônico, retífica, troca de óleo e manutenção preventiva e corretiva do motor.</p>
+      <div class="service-price">Consulte-nos</div>
+    </article>
+    <article class="service-card fade-in">
+      <div class="service-icon" aria-hidden="true">❄️</div>
+      <h3>AR-CONDICIONADO</h3>
+      <p>Recarga de gás, limpeza do sistema e higienização com produto bactericida certificado.</p>
+      <div class="service-price">A partir de R$ 180</div>
+    </article>
+    <article class="service-card fade-in">
+      <div class="service-icon" aria-hidden="true">🔋</div>
+      <h3>ELÉTRICA AUTOMOTIVA</h3>
+      <p>Instalação, manutenção e diagnóstico de sistemas elétricos, bateria, alternador e motor de partida.</p>
+      <div class="service-price">A partir de R$ 120</div>
+    </article>
+    <article class="service-card fade-in">
+      <div class="service-icon" aria-hidden="true">📊</div>
+      <h3>DIAGNÓSTICO SCAN</h3>
+      <p>Leitura de falhas com scanner de última geração para identificar problemas invisíveis a olho nu.</p>
+      <div class="service-price">A partir de R$ 80</div>
+    </article>
+  </div>
+</section>
+
+<!-- SOBRE -->
+<section id="sobre" aria-labelledby="sobre-title">
+  <div class="sobre-visual" aria-hidden="true">
+    <div class="sobre-img-wrap">
+      <!-- Mechanic SVG illustration -->
+      <svg viewBox="0 0 400 500" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%">
+        <rect width="400" height="500" fill="#111"/>
+        <!-- Background grid -->
+        <line x1="0" y1="0" x2="400" y2="400" stroke="rgba(255,255,255,0.03)" stroke-width="1"/>
+        <!-- Workbench -->
+        <rect x="20" y="380" width="360" height="12" fill="#1C1C1C" rx="2"/>
+        <rect x="40" y="392" width="8" height="80" fill="#1C1C1C"/>
+        <rect x="352" y="392" width="8" height="80" fill="#1C1C1C"/>
+        <!-- Engine block on bench -->
+        <rect x="60" y="310" width="130" height="70" fill="#252525" rx="3"/>
+        <rect x="70" y="320" width="20" height="20" fill="#1A1A1A" rx="2"/>
+        <rect x="98" y="320" width="20" height="20" fill="#1A1A1A" rx="2"/>
+        <rect x="126" y="320" width="20" height="20" fill="#1A1A1A" rx="2"/>
+        <rect x="70" y="348" width="110" height="8" fill="#333" rx="1"/>
+        <!-- Wrench on bench -->
+        <path d="M230 340 L340 300 Q350 298 352 308 L242 350 Q232 352 230 340Z" fill="#3A3A3A"/>
+        <circle cx="348" cy="305" r="14" fill="none" stroke="#3A3A3A" stroke-width="8"/>
+        <!-- Mechanic figure -->
+        <!-- Body -->
+        <rect x="160" y="180" width="80" height="120" fill="#1C1C1C" rx="4"/>
+        <!-- Red coverall stripe -->
+        <rect x="196" y="185" width="8" height="110" fill="#E8210A" opacity="0.7"/>
+        <!-- Arms -->
+        <rect x="130" y="185" width="28" height="90" fill="#1C1C1C" rx="4" transform="rotate(-10 160 185)"/>
+        <rect x="242" y="185" width="28" height="90" fill="#1C1C1C" rx="4" transform="rotate(10 242 185)"/>
+        <!-- Hands holding wrench -->
+        <circle cx="140" cy="275" r="14" fill="#2A2020"/>
+        <circle cx="260" cy="265" r="14" fill="#2A2020"/>
+        <!-- Small wrench in hand -->
+        <rect x="120" y="272" width="50" height="6" fill="#555" rx="2"/>
+        <!-- Head -->
+        <circle cx="200" cy="155" r="38" fill="#2A2020"/>
+        <!-- Helmet/cap -->
+        <path d="M165 145 Q165 115 200 112 Q235 115 235 145 Z" fill="#E8210A"/>
+        <!-- Eyes -->
+        <ellipse cx="186" cy="152" rx="7" ry="8" fill="#111"/>
+        <ellipse cx="214" cy="152" rx="7" ry="8" fill="#111"/>
+        <circle cx="188" cy="152" r="3" fill="#fff" opacity="0.8"/>
+        <circle cx="216" cy="152" r="3" fill="#fff" opacity="0.8"/>
+        <!-- Smile -->
+        <path d="M190 166 Q200 173 210 166" stroke="#555" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <!-- Legs -->
+        <rect x="163" y="295" width="30" height="80" fill="#1A1A1A" rx="3"/>
+        <rect x="207" y="295" width="30" height="80" fill="#1A1A1A" rx="3"/>
+        <!-- Shoes -->
+        <rect x="155" y="370" width="42" height="14" fill="#111" rx="3"/>
+        <rect x="203" y="370" width="42" height="14" fill="#111" rx="3"/>
+        <!-- AutoCare text on wall -->
+        <text x="200" y="80" font-size="32" fill="rgba(232,33,10,0.15)" font-family="monospace" text-anchor="middle" letter-spacing="6">AUTOCARE</text>
+        <!-- Sparks / effects -->
+        <circle cx="132" cy="272" r="3" fill="#E8210A" opacity="0.8"/>
+        <circle cx="128" cy="265" r="2" fill="#E8210A" opacity="0.5"/>
+        <circle cx="138" cy="266" r="1.5" fill="#FFD700" opacity="0.7"/>
+      </svg>
+    </div>
+    <div class="sobre-badge">
+      <span class="num">18</span>
+      <span class="label">Anos no mercado</span>
+    </div>
+  </div>
+
+  <div class="sobre-content">
+    <div class="section-tag" aria-hidden="true">Nossa história</div>
+    <h2 id="sobre-title">TRADIÇÃO &<br>TECNOLOGIA.</h2>
+    <p>
+      Fundada em 2006, a AutoCare nasceu da paixão por automóveis e do compromisso com a excelência. Ao longo de 18 anos, construímos uma reputação sólida baseada em honestidade, qualidade e respeito ao cliente.
+    </p>
+    <p>
+      Nosso time de mecânicos certificados utiliza equipamentos de diagnóstico de última geração, unindo a experiência artesanal à tecnologia moderna para entregar o melhor serviço possível.
+    </p>
+    <ul class="sobre-features">
+      <li>Mecânicos certificados pela fabricante</li>
+      <li>Peças originais ou de primeira linha</li>
+      <li>Garantia de 6 meses em todos os serviços</li>
+      <li>Laudos e relatórios digitais</li>
+      <li>Orçamento sem compromisso</li>
+    </ul>
+    <a href="#agendar" class="btn-primary">Fale Conosco</a>
+  </div>
+</section>
+
+<!-- DEPOIMENTOS -->
+<section id="depoimentos" aria-labelledby="dep-title">
+  <div class="section-tag" aria-hidden="true">O que dizem</div>
+  <h2 id="dep-title">CLIENTES<br>SATISFEITOS</h2>
+  <p class="section-sub">A experiência de quem já confiou o carro à AutoCare.</p>
+  <div class="reviews-grid">
+    <article class="review-card fade-in">
+      <div class="stars" aria-label="5 estrelas">★★★★★</div>
+      <p class="review-text">"Fui indicado por um amigo e não me arrependi. O diagnóstico foi preciso e o preço justo. Meu carro ficou como novo!"</p>
+      <div class="review-author">
+        <div class="review-avatar" aria-hidden="true">R</div>
+        <div>
+          <div class="review-name">Ricardo Mendes</div>
+          <div class="review-meta">Toyota Corolla • Cliente desde 2021</div>
+        </div>
+      </div>
+    </article>
+    <article class="review-card fade-in">
+      <div class="stars" aria-label="5 estrelas">★★★★★</div>
+      <p class="review-text">"Eles fizeram a revisão completa do meu carro e me enviaram um relatório detalhado com fotos. Transparência total!"</p>
+      <div class="review-author">
+        <div class="review-avatar" aria-hidden="true">A</div>
+        <div>
+          <div class="review-name">Ana Carolina Silva</div>
+          <div class="review-meta">Honda HR-V • Cliente desde 2022</div>
+        </div>
+      </div>
+    </article>
+    <article class="review-card fade-in">
+      <div class="stars" aria-label="5 estrelas">★★★★★</div>
+      <p class="review-text">"Serviço de primeira. Sou cliente há 5 anos e nunca tive uma experiência ruim. Recomendo sem hesitar!"</p>
+      <div class="review-author">
+        <div class="review-avatar" aria-hidden="true">M</div>
+        <div>
+          <div class="review-name">Marcos Oliveira</div>
+          <div class="review-meta">Jeep Compass • Cliente desde 2019</div>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- AGENDAR -->
+<section id="agendar" aria-labelledby="agendar-title">
+  <div class="agendar-wrap">
+    <div class="agendar-info">
+      <div class="section-tag" aria-hidden="true">Fale conosco</div>
+      <h2 id="agendar-title">AGENDE<br>SEU SERVIÇO.</h2>
+      <p>Preencha o formulário e nossa equipe entrará em contato para confirmar data e horário. Resposta em até 2 horas úteis.</p>
+      <div class="contact-items">
+        <div class="contact-item">
+          <div class="contact-icon" aria-hidden="true">📍</div>
+          <div>
+            <div class="contact-label">Endereço</div>
+            <div class="contact-val">Av. das Indústrias, 1480 — São Paulo, SP</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon" aria-hidden="true">📞</div>
+          <div>
+            <div class="contact-label">Telefone</div>
+            <div class="contact-val">(11) 94567-8901</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon" aria-hidden="true">⏰</div>
+          <div>
+            <div class="contact-label">Horário</div>
+            <div class="contact-val">Seg–Sex: 8h–18h | Sáb: 8h–13h</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon" aria-hidden="true">✉️</div>
+          <div>
+            <div class="contact-label">E-mail</div>
+            <div class="contact-val">contato@autocare.com.br</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div id="agendarForm">
+        <div class="form-grid" role="form" aria-label="Formulário de agendamento">
+          <div class="form-group">
+            <label for="nome">Nome completo</label>
+            <input type="text" id="nome" name="nome" placeholder="Seu nome" autocomplete="name" required />
+          </div>
+          <div class="form-group">
+            <label for="telefone">Telefone / WhatsApp</label>
+            <input type="tel" id="telefone" name="telefone" placeholder="(11) 99999-9999" autocomplete="tel" required />
+          </div>
+          <div class="form-group">
+            <label for="email">E-mail</label>
+            <input type="email" id="email" name="email" placeholder="seu@email.com" autocomplete="email" />
+          </div>
+          <div class="form-group">
+            <label for="veiculo">Veículo (marca e modelo)</label>
+            <input type="text" id="veiculo" name="veiculo" placeholder="Ex.: Honda Civic 2022" required />
+          </div>
+          <div class="form-group">
+            <label for="servico">Serviço desejado</label>
+            <select id="servico" name="servico" required>
+              <option value="" disabled selected>Selecione...</option>
+              <option>Revisão Geral</option>
+              <option>Freios &amp; Suspensão</option>
+              <option>Motor &amp; Câmbio</option>
+              <option>Ar-condicionado</option>
+              <option>Elétrica Automotiva</option>
+              <option>Diagnóstico Scan</option>
+              <option>Outro</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="data">Data preferida</label>
+            <input type="date" id="data" name="data" />
+          </div>
+          <div class="form-group full">
+            <label for="mensagem">Descreva o problema (opcional)</label>
+            <textarea id="mensagem" name="mensagem" placeholder="Nos conte mais sobre o que está acontecendo com seu veículo..."></textarea>
+          </div>
+          <div class="form-group full">
+            <button type="button" class="form-submit" onclick="submitForm()">Enviar Agendamento →</button>
+          </div>
+        </div>
+      </div>
+      <div class="form-success" id="formSuccess" role="alert" aria-live="polite">
+        <h3>AGENDAMENTO RECEBIDO!</h3>
+        <p>Obrigado, entraremos em contato em até 2 horas úteis para confirmar seu horário.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer role="contentinfo">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#home" class="nav-logo" aria-label="AutoCare">AUTO<span>CARE</span></a>
+      <p>Mecânica de precisão com transparência, qualidade e respeito ao cliente desde 2006.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Serviços</h4>
+      <ul>
+        <li><a href="#servicos">Revisão Geral</a></li>
+        <li><a href="#servicos">Freios &amp; Suspensão</a></li>
+        <li><a href="#servicos">Motor &amp; Câmbio</a></li>
+        <li><a href="#servicos">Ar-condicionado</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Empresa</h4>
+      <ul>
+        <li><a href="#sobre">Sobre nós</a></li>
+        <li><a href="#depoimentos">Depoimentos</a></li>
+        <li><a href="#agendar">Contato</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contato</h4>
+      <ul>
+        <li><a href="tel:+5511945678901">(11) 94567-8901</a></li>
+        <li><a href="mailto:contato@autocare.com.br">contato@autocare.com.br</a></li>
+        <li><a href="#agendar">Seg–Sex: 8h–18h</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2024 AutoCare Mecânica. Todos os direitos reservados.</p>
+    <p>Feito com <span>♥</span> em São Paulo, Brasil</p>
+  </div>
+</footer>
+
+<!-- Toast -->
+<div class="toast" id="toast" role="alert" aria-live="polite"></div>
+
+<script>
+  // ── Cursor ──
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  document.addEventListener('mousemove', e => {
+    cursor.style.left = e.clientX + 'px';
+    cursor.style.top = e.clientY + 'px';
+    ring.style.left = e.clientX + 'px';
+    ring.style.top = e.clientY + 'px';
+  });
+  document.querySelectorAll('a, button, input, select, textarea').forEach(el => {
+    el.addEventListener('mouseenter', () => { cursor.style.transform = 'translate(-50%,-50%) scale(2.2)'; ring.style.borderColor = 'rgba(232,33,10,0.8)'; });
+    el.addEventListener('mouseleave', () => { cursor.style.transform = 'translate(-50%,-50%) scale(1)'; ring.style.borderColor = 'rgba(232,33,10,0.5)'; });
+  });
+
+  // ── Mobile nav ──
+  const hamburger = document.getElementById('hamburger');
+  const mobileNav = document.getElementById('mobileNav');
+  hamburger.addEventListener('click', () => {
+    const open = mobileNav.classList.toggle('open');
+    hamburger.setAttribute('aria-expanded', open);
+  });
+  function closeMobile() { mobileNav.classList.remove('open'); hamburger.setAttribute('aria-expanded', false); }
+
+  // ── Scroll fade-in ──
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // ── Form submit ──
+  function submitForm() {
+    const nome = document.getElementById('nome').value.trim();
+    const telefone = document.getElementById('telefone').value.trim();
+    const veiculo = document.getElementById('veiculo').value.trim();
+    const servico = document.getElementById('servico').value;
+    if (!nome || !telefone || !veiculo || !servico) {
+      showToast('Por favor, preencha os campos obrigatórios.');
+      return;
+    }
+    document.getElementById('agendarForm').style.display = 'none';
+    document.getElementById('formSuccess').style.display = 'block';
+    showToast('Agendamento enviado com sucesso! ✓');
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 3500);
+  }
+
+  // ── Nav shrink on scroll ──
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').style.padding =
+      window.scrollY > 50 ? '12px 60px' : '20px 60px';
+  });
+
+  // ── Set min date for booking ──
+  const dateInput = document.getElementById('data');
+  const today = new Date();
+  today.setDate(today.getDate() + 1);
+  dateInput.min = today.toISOString().split('T')[0];
+</script>
+</body>
+</html>
